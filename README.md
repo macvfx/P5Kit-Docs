@@ -54,3 +54,9 @@ A successful job is evidence about P5's reported execution. It is not, by itself
 The examples supplement the [official Archiware P5 REST API reference](https://blog.archiware.com/redoc/p5_rest_api/awp5api.html). Consult the reference appropriate to your server version for the complete API contract. More manuals are available from [Archiware](https://www.archiware.com/manuals).
 
 P5Kit is an independent integration project. Archiware P5 is the vendor platform it integrates with; this repository is not the official Archiware SDK or API documentation.
+
+## License
+
+Free to use for your own business or work, including on client jobs. You may not sell,
+redistribute or sublicense the software. The terms are the
+[PolyForm Internal Use License 1.0.0](LICENSE).
