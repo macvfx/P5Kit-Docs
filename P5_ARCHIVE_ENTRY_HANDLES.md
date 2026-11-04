@@ -186,6 +186,14 @@ time: now
 
 Submitting a restore starts work; it does not prove completion. Preserve the returned job identifier, follow the job state and report, inspect the destination, and perform separate content verification where the workflow requires it.
 
+## Preview the lookup in P5 Command Lab
+
+[P5 Command Lab](https://github.com/macvfx/CommandLabP5) is an interactive macOS companion for demonstrating the CLI and REST forms in this guide. Its built-in **Is this file archived?** recipes construct either the `ArchiveEntry handle` command or the `GET /archive/entries` request from the same client, path, and optional archive index values.
+
+The app also imports versioned JSON command packs. The included [P5 Read-only Comparisons pack](https://github.com/macvfx/CommandLabP5/blob/main/CommandPacks/P5-Read-Only-Comparisons.json) adds an `ArchiveEntry <handle> status` recipe for checking an exact opaque handle. Imported packs in P5 Command Lab 0.2 accept explicitly read-only commands only.
+
+Previewing a command does not contact P5. Running it contacts only the configured server, and the result may contain operational paths, index names, volume identifiers, or handles. Keep credentials redacted and review exported transcripts before sharing them.
+
 ## Common mistakes
 
 - **Constructing a handle manually.** Ask P5 to resolve it from the client, path, and archive index.
