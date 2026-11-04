@@ -1,6 +1,6 @@
 # P5 REST API examples
 
-[Overview](README.md) · [Capabilities](CAPABILITIES.md) · [Workflow and evidence](WORKFLOWS.md)
+[Overview](README.md) · [Capabilities](CAPABILITIES.md) · [Workflow and evidence](WORKFLOWS.md) · [Archive entry handles](P5_ARCHIVE_ENTRY_HANDLES.md)
 
 These are illustrative HTTP requests, not P5Kit source code. They show the P5 operations behind the documented integration. Compare them with the [official P5 REST API reference](https://blog.archiware.com/redoc/p5_rest_api/awp5api.html) and the API version enabled on your server.
 
@@ -29,6 +29,8 @@ Accept: application/json
 Use identifiers returned by the server when reading a plan or submitting work. Display labels and plan identifiers need not be interchangeable.
 
 ## Resolve an exact archived path
+
+For a fuller explanation of handle structure, `nsdchat` lookup, URL encoding, and restore use, see [What is a P5 archive entry handle?](P5_ARCHIVE_ENTRY_HANDLES.md).
 
 ```http
 GET /rest/v1/archive/entries HTTP/1.1

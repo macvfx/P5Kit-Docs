@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Workflow and evidence](WORKFLOWS.md) · [API examples](P5_API_EXAMPLES.md)
 
-The documented baseline is 0.9.0-dev, reviewed on 2026-09-25. Implementation availability, application adoption, and live-server validation are distinct: a capability in the library does not establish that every consumer uses it or that it has been tested against every P5 version.
+The documented baseline is 0.14.1-dev, reviewed on 2026-11-04. Implementation availability, application adoption, and live-server validation are distinct: a capability in the library does not establish that every consumer uses it or that it has been tested against every P5 version.
 
 ## Connections and transport
 

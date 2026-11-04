@@ -48,15 +48,21 @@ GET  /rest/v1/general/volumes/{id}                       volume label, location,
 GET  /rest/v1/general/clients                            archive clients
 GET  /rest/v1/archive/plans                              archive plans, and whether they delete the source
 GET  /rest/v1/archive/entries                            resolve a path to an archive entry
-GET  /rest/v1/general/jobs/{jobID}                       job monitoring
-POST /rest/v1/archive/plans/{planID}/archiveselections   submit an archive job
-POST /rest/v1/restore/restoreselections                  submit a restore job
+GET    /rest/v1/general/jobs/{jobID}                       job monitoring
+POST   /rest/v1/archive/plans/{planID}/archiveselections   submit an archive job
+POST   /rest/v1/restore/restoreselections                  submit a restore job
+DELETE /rest/v1/general/jobs/{jobID}                        cancel a job
+PUT    /rest/v1/archive/indexes/{indexID}/keys/{key}        install an index metadata key
+PUT    /rest/v1/archive/entries/{entryID}                   update an archive entry's metadata/clip
 ```
 
-Those two `POST` calls are the only writes in the whole toolkit. Four apps can make one:
-CopyTrust and P5 Archive Manager API submit archive jobs, and P5 Archive Manager API,
-P5 Archive Browser, P5 Archive Search and P5 Search Jumper submit restore jobs. Every other app makes `GET` calls
-only, reads `resources.db` in read-only mode, or reads TSV inventories exported from `nsdchat`.
+The writes are not limited to the two `POST` calls. CopyTrust and P5 Archive Manager API submit
+archive jobs; P5 Archive Manager API, P5 Archive Browser, P5 Archive Search and P5 Search Jumper
+submit restore jobs; those same four apps can cancel a running job (`DELETE`); and CopyTrust
+installs index metadata keys (`PUT`) as an explicit administrative action before it submits new
+media. `PUT /archive/entries/{id}` exists in P5Kit for metadata/clip updates, but no production app
+calls it yet. Every other app makes `GET` calls only, reads `resources.db` in read-only mode, or
+reads TSV inventories exported from `nsdchat`.
 
 ---
 
@@ -257,12 +263,12 @@ Restore is off until enabled in *Settings ▸ Restore ▸ Enable P5 Restore*.
 - The `nsdchat` apps (P5 Archive Manager 3.x, P5 Archive Export volume inventory) need local CLI
   access to a P5 installation.
 - Passwords are stored per server in the macOS Keychain.
-- Transport is moving from `curl` to `URLSession`. Several apps still shell out to `curl`, which
-  was originally chosen because App Transport Security blocks plain HTTP and the apps were all
-  pointed at P5's plain-HTTP port. That turned out to be avoidable: P5 Archive Search 2.6 and
-  P5 Archive Overview 2.1 run entirely on `URLSession` against plain-HTTP servers, including over
-  an overlay network, by declaring the exception in their `Info.plist`. The remaining `curl` apps
-  are being moved the same way.
+- Transport has moved from `curl` to `URLSession` across the toolkit. `curl` was originally chosen
+  because App Transport Security blocks plain HTTP and the apps were all pointed at P5's
+  plain-HTTP port. That turned out to be avoidable: every REST app except CopyTrust runs entirely
+  on `URLSession` against plain-HTTP servers, including over an overlay network, by declaring the
+  exception in their `Info.plist`. CopyTrust keeps `CurlP5Transport` deliberately, for a restricted
+  file-access case the others don't have.
 - **P5 serves the same REST API over TLS, on port 8443 by default.** Measured against a live
   server on 2026-09-18: TLS 1.3, HTTP 200, identical paths and responses to port 8000.
   **P5 Archive Overview 2.2, P5 Archive Search 2.7 and later, P5 Archive Browser 0.37 and P5 Archive

@@ -33,15 +33,15 @@ The endpoint resolver and safety models are building blocks. Calling application
 
 ## Status and scope
 
-This overview describes the **0.9.0-dev** development baseline, reviewed on **2026-09-25**. P5Kit targets macOS 13 or later and uses Swift tools 5.9. Its public API is still evolving.
+This overview describes the **0.14.1-dev** development baseline, reviewed on **2026-11-04**. P5Kit targets macOS 13 or later and uses Swift tools 5.9. Its public API is still evolving.
 
-Seven applications consume it, pinned by exact tag and moved only when each application is next worked on, so they sit on different baselines by design: P5 Archive Overview, P5 Archive Browser and P5 Health Check on 0.8.0-dev, P5 Archive Search and P5 Archive Manager API on 0.9.0-dev, P5 Search Jumper on 0.4.0-dev, and CopyTrust on 0.3.0-dev. Project Folder Tracker remains a prospective adopter.
+Seven applications consume it, pinned by exact tag and moved only when each application is next worked on, so they sit on different baselines by design: P5 Health Check on 0.14.1-dev, P5 Archive Search on 0.13.2-dev, P5 Archive Overview on 0.13.0-dev, P5 Archive Manager API on 0.10.0-dev, P5 Archive Browser on 0.8.0-dev, P5 Search Jumper on 0.4.0-dev, and CopyTrust on 0.3.0-dev. Project Folder Tracker remains a prospective adopter.
 
-Consuming the package and adopting its typed surface are different things. P5 Archive Manager API resolves 0.9.0-dev for the network transport and TLS trust model, and uses the typed API for entry lookup, restore and job follow-up, volume details and, new in 0.9.0-dev, finding the labels of an imported-volumes index. Its check of a local folder against P5's inventory still parses P5's responses with its own code. P5 Health Check uses P5Kit from 1.8.0: it takes the client and the transport, with its own endpoint-bound certificate trust, and reads recent archive jobs through the typed archive overview; the rest of its monitoring still uses its own requests.
+Consuming the package and adopting its typed surface are different things. P5 Archive Manager API uses the typed API for entry lookup, restore and job follow-up, volume details and imported-volume label discovery; its check of a local folder against P5's inventory still parses P5's responses with its own code. P5 Archive Browser currently shares only the TLS trust policy and `URLSessionP5Transport`, keeping its own REST client for restore, cancellation and job polling. P5 Health Check takes the client and transport, with its own endpoint-bound certificate trust, and reads recent archive jobs through the typed archive overview; the rest of its monitoring still uses its own requests.
 
-See [Capabilities and boundaries](CAPABILITIES.md) for implemented versus developing areas, [Workflow and evidence](WORKFLOWS.md) for application responsibilities, and [P5 API examples](P5_API_EXAMPLES.md) for illustrative HTTP requests.
+See [Capabilities and boundaries](CAPABILITIES.md) for implemented versus developing areas, [Workflow and evidence](WORKFLOWS.md) for application responsibilities, [What is a P5 archive entry handle?](P5_ARCHIVE_ENTRY_HANDLES.md) for CLI and REST lookup examples, and [P5 API examples](P5_API_EXAMPLES.md) for illustrative HTTP requests.
 
-[Archiware P5 workflow compatibility](ARCHIWARE_P5_APP_COMPATIBILITY.md) covers the applications themselves: which of them talk to P5, how they reach it, which two write to it, and the three site workflows they cover.
+[Archiware P5 workflow compatibility](ARCHIWARE_P5_APP_COMPATIBILITY.md) covers the applications themselves: which of them talk to P5, how they reach it, which write operations they perform, and the three site workflows they cover.
 
 ## What it does not replace
 

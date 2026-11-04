@@ -1,6 +1,6 @@
 # Workflow and evidence
 
-[Overview](README.md) · [Capabilities](CAPABILITIES.md) · [API examples](P5_API_EXAMPLES.md)
+[Overview](README.md) · [Capabilities](CAPABILITIES.md) · [API examples](P5_API_EXAMPLES.md) · [Archive entry handles](P5_ARCHIVE_ENTRY_HANDLES.md)
 
 P5Kit contributes shared connection and operation behavior. An application decides what work is appropriate, obtains authorization, and presents progress and evidence to the operator.
 
@@ -48,4 +48,4 @@ Applications must implement the reconciliation step using available job and oper
 
 The private package includes automated tests for connection models, endpoint resolution, mutation decisions, request encoding, response parsing, redaction, and transports. Some transport tests exercise a local loopback server; those are not live P5 compatibility tests.
 
-Six applications consume the package (see the overview). Adoption does not mean each uses every connection or safety foundation. The examples here are reviewed request shapes and were not executed against a P5 server as part of publishing this documentation. The imported-volume behaviour described above was measured against a live P5 server on 2026-09-25.
+Seven applications consume the package (see the overview). Adoption does not mean each uses every connection or safety foundation. The examples here are reviewed request shapes and were not executed against a P5 server as part of publishing this documentation. The imported-volume behaviour described above was measured against a live P5 server on 2026-09-25.
