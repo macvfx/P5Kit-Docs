@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Workflow and evidence](WORKFLOWS.md) · [API examples](P5_API_EXAMPLES.md)
 
-The documented baseline is 0.14.1-dev, reviewed on 2026-11-04. Implementation availability, application adoption, and live-server validation are distinct: a capability in the library does not establish that every consumer uses it or that it has been tested against every P5 version.
+The connection/archive baseline is 0.14.1-dev, reviewed on 2026-11-04; the enrichment section below records the Preview Monitor 0.4.0 (60) update. Implementation availability, application adoption, and live-server validation are distinct: a capability in the library does not establish that every consumer uses it or that it has been tested against every P5 version.
 
 ## Connections and transport
 
@@ -63,6 +63,14 @@ What this does not do: find a label that has no volume record, search by file na
 ## Errors
 
 P5 answers a wrong password with **HTTP 400** and the plain-text body `Wrong username or password.`, not 401. P5Kit keeps a plain-text error body as the error's message and classifies a rejected login whichever status carries it, including when the client has redacted a password that is part of the message. An unknown entry is HTTP 500 with a text body, and a missing inventory path is HTTP 404 with `{}`.
+
+## Reviewed entry enrichment
+
+Typed index definitions and source facts feed configurable text-field mappings and a reviewed change plan. Missing facts remain missing; populated values are preserved unless replacement is explicit. CT_XXH64 stays protected, while CT_TOOL identifies the sending app/version alongside actual metadata changes. This workflow creates no index keys and performs no content-hash verification.
+
+Checked metadata-only updates omit clippath to preserve a preview. Combined updates overlay reviewed changes onto the checked current metadata snapshot and attach a staged JPEG in one request per entry. Schema, entry/source identity, current values and expected preview are rechecked; the caller must durably record intent before sending. Readback follows attempted writes even when a request reports an error. GET-only recovery never repeats the mutation. The caller must also confirm consumption of its unique staged preview before declaring the combined operation complete.
+
+Preview Monitor 0.4.0 adopts these operations. Direct tool execution, selected SSH identity, source read paths, preview bytes, staging, operator confirmation and private journal retention remain the app's responsibility. Source size/mtime screening is not archive verification; revalidation is not an atomic server compare-and-set.
 
 ## Evidence and responsibility
 

@@ -2,7 +2,7 @@
 
 **Which of these macOS apps talk to Archiware P5, how they talk to it, and what they add to a P5 site.**
 
-Versions checked against published GitHub releases on 2026-09-25. Live-server behaviour tested
+Historical version matrix: checked against published GitHub releases on 2026-09-25. Current enrichment update: Preview Monitor 0.4.0 (60) generates previews and extracts metadata on the same client/account, then offers combined review/Apply with readback and private receipts. Other version rows below remain the dated snapshot. Live-server behaviour tested
 against **Archiware P5 8.0.4**.
 
 ---
@@ -60,9 +60,7 @@ The writes are not limited to the two `POST` calls. CopyTrust and P5 Archive Man
 archive jobs; P5 Archive Manager API, P5 Archive Browser, P5 Archive Search and P5 Search Jumper
 submit restore jobs; those same four apps can cancel a running job (`DELETE`); and CopyTrust
 installs index metadata keys (`PUT`) as an explicit administrative action before it submits new
-media. `PUT /archive/entries/{id}` exists in P5Kit for metadata/clip updates, but no production app
-calls it yet. Every other app makes `GET` calls only, reads `resources.db` in read-only mode, or
-reads TSV inventories exported from `nsdchat`.
+media. CopyTrust also attaches archive-time JPEG previews. Preview Monitor 0.4.0 uses checked `PUT /archive/entries/{id}` metadata-only or combined preview/metadata updates after review and confirmation. These writes are distinct from read-only monitoring and must not be automatically replayed.
 
 ---
 

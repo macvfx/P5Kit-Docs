@@ -27,21 +27,30 @@ P5Kit provides a common foundation for these tasks. Its purpose is to make integ
 | Errors | Recognises a rejected login, which P5 reports as HTTP 400 with a plain-text body rather than 401. |
 | Jobs | Reads job state, reports, and protocol information. |
 | Evidence | Captures HTTP results with redaction support and writes versioned archive receipts atomically. |
+| Entry enrichment | Typed field definitions, source facts, configurable reviewed plans, checked metadata-only/combined preview updates and read-only outcome recovery. |
 | Mutation safety | Provides endpoint pins and receipt decisions for uncertain delivery; receipt policy never permits automatic replay. |
 
 The endpoint resolver and safety models are building blocks. Calling applications must connect them to their workflow; constructing a REST client alone does not enforce authorization or plan safety.
 
 ## Status and scope
 
-This overview describes the **0.14.1-dev** development baseline, reviewed on **2026-11-04**. P5Kit targets macOS 13 or later and uses Swift tools 5.9. Its public API is still evolving.
+The connection/archive baseline below was reviewed at **0.14.1-dev** on **2026-11-04**. The enrichment update is current with **P5 Preview Monitor 0.4.0 (60)**; historical per-app pin lists below are snapshots, not a current inventory. P5Kit targets macOS 13 or later and uses Swift tools 5.9. Its public API is still evolving.
 
-Seven applications consume it, pinned by exact tag and moved only when each application is next worked on, so they sit on different baselines by design: P5 Health Check on 0.14.1-dev, P5 Archive Search on 0.13.2-dev, P5 Archive Overview on 0.13.0-dev, P5 Archive Manager API on 0.10.0-dev, P5 Archive Browser on 0.8.0-dev, P5 Search Jumper on 0.4.0-dev, and CopyTrust on 0.3.0-dev. Project Folder Tracker remains a prospective adopter.
+Historical adoption snapshot (2026-11-04): seven applications consume it, pinned by exact tag and moved only when each application is next worked on, so they sit on different baselines by design: P5 Health Check on 0.14.1-dev, P5 Archive Search on 0.13.2-dev, P5 Archive Overview on 0.13.0-dev, P5 Archive Manager API on 0.10.0-dev, P5 Archive Browser on 0.8.0-dev, P5 Search Jumper on 0.4.0-dev, and CopyTrust on 0.3.0-dev. Project Folder Tracker remains a prospective adopter.
 
 Consuming the package and adopting its typed surface are different things. P5 Archive Manager API uses the typed API for entry lookup, restore and job follow-up, volume details and imported-volume label discovery; its check of a local folder against P5's inventory still parses P5's responses with its own code. P5 Archive Browser currently shares only the TLS trust policy and `URLSessionP5Transport`, keeping its own REST client for restore, cancellation and job polling. P5 Health Check takes the client and transport, with its own endpoint-bound certificate trust, and reads recent archive jobs through the typed archive overview; the rest of its monitoring still uses its own requests.
 
 See [Capabilities and boundaries](CAPABILITIES.md) for implemented versus developing areas, [Workflow and evidence](WORKFLOWS.md) for application responsibilities, [What is a P5 archive entry handle?](P5_ARCHIVE_ENTRY_HANDLES.md) for CLI and REST lookup examples, and [P5 API examples](P5_API_EXAMPLES.md) for illustrative HTTP requests.
 
 [Archiware P5 workflow compatibility](ARCHIWARE_P5_APP_COMPATIBILITY.md) covers the applications themselves: which of them talk to P5, how they reach it, which write operations they perform, and the three site workflows they cover.
+
+## Preview and metadata enrichment update
+
+[P5 Preview Monitor 0.4.0 (60)](https://github.com/macvfx/vid2mos/releases/tag/v0.4.0%2B60) adopts the shared enrichment core, pinned to an immutable private source revision. It runs direct ffprobe and optional ExifTool on the preview client/account, then reviews generated previews and actual metadata values before Apply. Standalone metadata comparison/apply remains available.
+
+Existing previews/values stay unless replacement is explicit. CT_XXH64 is protected; other text fields are configurable. CT_TOOL records the sending app/version with metadata changes. Private intent/readback receipts and GET-only verification support uncertain outcomes without automatic replay. Original archive paths remain separate from restored read paths.
+
+Operator testing confirmed updates retrieved through P5 Archive Search for tested entries. Broader server/replacement/restart and oldest-supported-macOS acceptance, plus a reported P5 web GUI display issue, remain open. Manager API and CopyTrust adoption of this shared enrichment core are separate work; CopyTrust retains its own hash/verification and proxy rules.
 
 ## What it does not replace
 

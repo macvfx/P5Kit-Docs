@@ -44,8 +44,18 @@ P5Kit's mutation receipt distinguishes requests known not to have been sent, unc
 
 Applications must implement the reconciliation step using available job and operation evidence. P5Kit does not promise exactly-once execution or automatically decide that a failed connection means no job exists.
 
+## Preview and metadata repair
+
+1. Resolve the archived entry under its original path/client/index. Separately identify the source read path and preview execution machine/account.
+2. Read source metadata and current P5 fields without changing either. Preview Monitor uses direct ffprobe/optional ExifTool locally or over SSH on the preview client.
+3. Review the actual generated JPEG and proposed values. Keep populated values/previews unless replacement is explicitly requested; preserve the CopyTrust hash.
+4. Revalidate the reviewed inputs, persist private intent, then send one approved update per changed file. Read back metadata and verify staged JPEG consumption before confirmation.
+5. If the outcome is uncertain, retain evidence and use read-only verification. Do not replay the mutation.
+
+This is available in Preview Monitor 0.4.0 (60); it does not replace archive/content verification or authorize deleting sources.
+
 ## Validation boundaries
 
 The private package includes automated tests for connection models, endpoint resolution, mutation decisions, request encoding, response parsing, redaction, and transports. Some transport tests exercise a local loopback server; those are not live P5 compatibility tests.
 
-Seven applications consume the package (see the overview). Adoption does not mean each uses every connection or safety foundation. The examples here are reviewed request shapes and were not executed against a P5 server as part of publishing this documentation. The imported-volume behaviour described above was measured against a live P5 server on 2026-09-25.
+The overview retains a dated adoption snapshot and the newer Preview Monitor enrichment milestone. Adoption does not mean each uses every connection or safety foundation. The examples here are reviewed request shapes and were not executed against a P5 server as part of publishing this documentation. The imported-volume behaviour described above was measured against a live P5 server on 2026-09-25.
